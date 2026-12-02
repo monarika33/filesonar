@@ -309,6 +309,7 @@ def test_changes_are_applied(fake, dindexer, ddb, tmp_path):
     hits = Searcher(ddb, dindexer.local.embedder).search("alpha two")
     assert "version two" in hits[0].snippet
 
+
 def test_date_only_change_is_not_a_move(fake, dindexer, ddb):
     """Changing only modifiedTime (e.g. editing and restoring a file) must not
     count as a move: nothing moved, the content is the same."""
@@ -322,13 +323,14 @@ def test_date_only_change_is_not_a_move(fake, dindexer, ddb):
     fake.downloads.clear()
     report = dindexer.sync()
 
-    assert fake.downloads == []          # nothing re-downloaded
-    assert report.moved == 0             
+    assert fake.downloads == []  # nothing re-downloaded
+    assert report.moved == 0
     assert report.updated == 0
     assert report.unchanged == 2
     # The stored mtime is still updated, so the next sync sees no change.
     rows = {r["name"]: r for r in ddb.conn.execute("SELECT name, mtime FROM files")}
     assert rows["a.txt"]["mtime"] > 0
+
 
 def test_deleted_file_is_removed(fake, dindexer, ddb):
     a = fake.add("a.txt", b"alpha")

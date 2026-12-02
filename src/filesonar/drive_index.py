@@ -275,8 +275,6 @@ class DriveIndexer:
                         )
                     report.unchanged += 1
                 return
-      
-
 
         meta = dict(
             path=key,
